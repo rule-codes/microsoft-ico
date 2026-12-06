@@ -14,9 +14,13 @@ let package = Package(
     products: [
         .library(name: "Microsoft ICO", targets: ["Microsoft ICO"])
     ],
+    dependencies: [
+        .package(url: "https://github.com/rule-codes/microsoft", branch: "main")
+    ],
     targets: [
         .target(
-            name: "Microsoft ICO"
+            name: "Microsoft ICO",
+            dependencies: [.product(name: "Microsoft", package: "microsoft")]
         ),
         .testTarget(
             name: "Microsoft ICO Tests",
