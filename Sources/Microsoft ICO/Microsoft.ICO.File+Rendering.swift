@@ -1,7 +1,4 @@
 extension Microsoft.ICO.File {
-    /// The icon file: `ICONDIR`, then every `ICONDIRENTRY`, then the images in entry order.
-    ///
-    /// - Precondition: At most 65 535 entries, and the file is smaller than 4 GiB.
     public var bytes: [UInt8] {
         precondition(entries.count <= Int(UInt16.max), "An icon file holds at most 65 535 images.")
         var bytes: [UInt8] = []

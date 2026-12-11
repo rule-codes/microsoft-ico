@@ -1,17 +1,10 @@
 extension Microsoft.ICO {
-    /// One image in an icon, with the fields of its `ICONDIRENTRY`.
-    public struct Entry: Sendable, Hashable {
-        /// `bWidth`.
+    @frozen public struct Entry: Sendable, Hashable {
         public var width: Microsoft.ICO.Dimension
-        /// `bHeight`.
         public var height: Microsoft.ICO.Dimension
-        /// `bColorCount`: the number of colors, 0 for 8 or more bits per pixel.
         public var colorCount: UInt8
-        /// `wPlanes`: the number of color planes.
         public var planes: UInt16
-        /// `wBitCount`: the number of bits per pixel.
         public var bitCount: UInt16
-        /// The image data, whose size and place become `dwBytesInRes` and `dwImageOffset`.
         public var image: Microsoft.ICO.Image
 
         public init(

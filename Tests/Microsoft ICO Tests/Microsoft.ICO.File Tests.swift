@@ -11,7 +11,6 @@ extension `Microsoft.ICO.File Tests` {
 }
 
 extension `Microsoft.ICO.File Tests` {
-    /// A PNG signature followed by `tail`, enough for the icon format, which stores the image as it is.
     static func png(_ tail: [UInt8]) -> [UInt8] {
         Microsoft.ICO.Image.signature + tail
     }
@@ -42,13 +41,9 @@ extension `Microsoft.ICO.File Tests`.Test.Unit {
     func `the directory is laid out as ICONDIR and ICONDIRENTRY, little-endian, before the images`() {
         let bytes = `Microsoft.ICO.File Tests`.file.bytes
         let directory: [UInt8] = [
-            // ICONDIR: idReserved 0, idType 1, idCount 2.
             0x00, 0x00, 0x01, 0x00, 0x02, 0x00,
-            // ICONDIRENTRY 0: 16 x 16, bColorCount 0, bReserved 0, wPlanes 1, wBitCount 32,
-            // dwBytesInRes 12, dwImageOffset 6 + 2 x 16 = 38.
             0x10, 0x10, 0x00, 0x00, 0x01, 0x00, 0x20, 0x00,
             0x0C, 0x00, 0x00, 0x00, 0x26, 0x00, 0x00, 0x00,
-            // ICONDIRENTRY 1: 256 x 256 written as 0 x 0, dwBytesInRes 10, dwImageOffset 38 + 12 = 50.
             0x00, 0x00, 0x00, 0x00, 0x01, 0x00, 0x20, 0x00,
             0x0A, 0x00, 0x00, 0x00, 0x32, 0x00, 0x00, 0x00,
         ]
@@ -92,7 +87,6 @@ extension `Microsoft.ICO.File Tests`.Test.Unit {
 
     @Test
     func `an image may lie anywhere in the data`() throws {
-        // One entry whose image starts after four bytes of padding.
         let image = `Microsoft.ICO.File Tests`.small
         var bytes: [UInt8] = [0x00, 0x00, 0x01, 0x00, 0x01, 0x00]
         bytes += [

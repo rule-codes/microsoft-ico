@@ -1,7 +1,4 @@
 extension Microsoft.ICO.File {
-    /// Reads an icon file into its entries.
-    ///
-    /// Each image is read from `dwImageOffset` for `dwBytesInRes` bytes, wherever it lies in the data.
     public init(parsing bytes: [UInt8]) throws(Error) {
         guard bytes.count >= Self.headerSize else { throw .truncatedDirectory }
         let reserved = bytes.littleEndian(UInt16.self, at: 0)
