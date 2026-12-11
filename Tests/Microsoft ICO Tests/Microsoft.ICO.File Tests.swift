@@ -97,6 +97,36 @@ extension `Microsoft.ICO.File Tests`.Test.Unit {
         #expect(entry.width.pixels == 32)
         #expect(entry.image == .png(image))
     }
+
+    @Test
+    func `an entry keeps colorCount, planes and bitCount as stored, and defaults them to 0, 1 and 32`() throws {
+        let built = Microsoft.ICO.Entry(width: 16, height: 16, image: .png(`Microsoft.ICO.File Tests`.small))
+        #expect(built.colorCount == 0)
+        #expect(built.planes == 1)
+        #expect(built.bitCount == 32)
+        let stored = Microsoft.ICO.Entry(
+            width: 16,
+            height: 16,
+            colorCount: 16,
+            planes: 0,
+            bitCount: 4,
+            image: .bitmap([0x01, 0x02])
+        )
+        let read = try #require(try Microsoft.ICO.File(parsing: Microsoft.ICO.File(entries: [stored]).bytes).entries.first)
+        #expect(read == stored)
+    }
+
+    @Test
+    func `an image is kept as stored, not decoded`() throws {
+        let png = Microsoft.ICO.Image.signature + [0xFF, 0xFF]
+        let bitmap: [UInt8] = [0xDE, 0xAD]
+        let file = Microsoft.ICO.File(entries: [
+            Microsoft.ICO.Entry(width: 1, height: 1, image: .png(png)),
+            Microsoft.ICO.Entry(width: 1, height: 1, image: .bitmap(bitmap)),
+        ])
+        let images = try Microsoft.ICO.File(parsing: file.bytes).entries.map(\.image)
+        #expect(images == [.png(png), .bitmap(bitmap)])
+    }
 }
 
 extension `Microsoft.ICO.File Tests`.Test.`Edge Case` {
@@ -168,4 +198,14 @@ extension `Microsoft.ICO.File Tests`.Test.`Edge Case` {
             try Microsoft.ICO.File(parsing: bytes)
         }
     }
+
+    #if os(macOS) || os(Linux) || os(Windows)
+        @Test
+        func `writing more than 65 535 images stops with a precondition failure`() async {
+            await #expect(processExitsWith: .failure) {
+                let entry = Microsoft.ICO.Entry(width: 1, height: 1, image: .bitmap([0x00]))
+                _ = Microsoft.ICO.File(entries: Array(repeating: entry, count: 65_536)).bytes
+            }
+        }
+    #endif
 }
