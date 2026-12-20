@@ -200,7 +200,7 @@ extension `Microsoft.ICO.File Tests`.Test.`Edge Case` {
     }
 
     #if os(macOS) || os(Linux) || os(Windows)
-        @Test
+        @Test(.timeLimit(.minutes(1)))
         func `writing more than 65 535 images stops with a precondition failure`() async {
             await #expect(processExitsWith: .failure) {
                 let entry = Microsoft.ICO.Entry(width: 1, height: 1, image: .bitmap([0x00]))
