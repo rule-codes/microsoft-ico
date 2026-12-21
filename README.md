@@ -4,6 +4,13 @@ Use this package when you write or read an .ico file, such as favicon.ico: the i
 
 Class: standard.
 
+Licence: AGPL 3.0 only, or the [commercial licence](https://rule.codes/licence), from €1,000 a year.
+
+## Install
+
+- `.package(url: "https://github.com/rule-codes/microsoft-ico", branch: "main")`
+- `.product(name: "Microsoft ICO", package: "microsoft-ico")`
+
 ## Products
 
 - `Microsoft ICO` (library)
