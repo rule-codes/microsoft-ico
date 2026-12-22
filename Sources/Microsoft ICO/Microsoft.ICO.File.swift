@@ -1,5 +1,5 @@
 extension Microsoft.ICO {
-    @frozen public struct File: Sendable, Hashable {
+    @frozen public struct File: Hashable {
         public var entries: [Microsoft.ICO.Entry]
 
         public init(entries: [Microsoft.ICO.Entry]) {

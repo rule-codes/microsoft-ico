@@ -1,5 +1,5 @@
 extension Microsoft.ICO {
-    @frozen public enum Image: Sendable, Hashable {
+    @frozen public enum Image: Hashable {
         case png([UInt8])
         case bitmap([UInt8])
     }

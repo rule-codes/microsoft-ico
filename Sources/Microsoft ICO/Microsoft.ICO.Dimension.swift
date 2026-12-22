@@ -1,5 +1,5 @@
 extension Microsoft.ICO {
-    @frozen public struct Dimension: Sendable, Hashable {
+    @frozen public struct Dimension: Hashable {
         public let pixels: UInt16
 
         public init?(pixels: UInt16) {

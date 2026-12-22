@@ -1,5 +1,5 @@
 extension Microsoft.ICO {
-    @frozen public struct Entry: Sendable, Hashable {
+    @frozen public struct Entry: Hashable {
         public var width: Microsoft.ICO.Dimension
         public var height: Microsoft.ICO.Dimension
         public var colorCount: UInt8
