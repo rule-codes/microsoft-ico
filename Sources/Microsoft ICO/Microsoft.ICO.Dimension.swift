@@ -16,7 +16,7 @@ extension Microsoft.ICO.Dimension {
 
     private init(unchecked pixels: UInt16) {
         guard let dimension = Self(pixels: pixels) else {
-            preconditionFailure("An icon dimension is 1 to 256 pixels, not \(pixels).")
+            preconditionFailure()
         }
         self = dimension
     }

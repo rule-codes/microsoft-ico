@@ -1,6 +1,6 @@
 extension Microsoft.ICO.File {
     public var bytes: [UInt8] {
-        precondition(entries.count <= Int(UInt16.max), "An icon file holds at most 65 535 images.")
+        precondition(entries.count <= Int(UInt16.max))
         var bytes: [UInt8] = []
         bytes.reserveCapacity(
             Self.headerSize + Self.entrySize * entries.count + entries.reduce(0) { $0 + $1.image.bytes.count }
@@ -12,7 +12,7 @@ extension Microsoft.ICO.File {
         var offset = Self.headerSize + Self.entrySize * entries.count
         for entry in entries {
             let size = entry.image.bytes.count
-            precondition(offset + size <= Int(UInt32.max), "An icon file is smaller than 4 GiB.")
+            precondition(offset + size <= Int(UInt32.max))
             bytes.append(entry.width.byte)
             bytes.append(entry.height.byte)
             bytes.append(entry.colorCount)
