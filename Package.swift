@@ -15,14 +15,14 @@ let package = Package(
         .library(name: "Microsoft ICO", targets: ["Microsoft ICO"])
     ],
     dependencies: [
-        .package(url: "https://github.com/rule-codes/microsoft", branch: "main"),
+        .package(url: "https://github.com/rule-codes/microsoft-publications", branch: "main"),
         .package(url: "https://github.com/rule-codes/product", branch: "main", traits: ["Macro"]),
     ],
     targets: [
         .target(
             name: "Microsoft ICO",
             dependencies: [
-                .product(name: "Microsoft", package: "microsoft"),
+                .product(name: "Microsoft", package: "microsoft-publications"),
                 .product(name: "Product Macro", package: "product"),
             ]
         ),
