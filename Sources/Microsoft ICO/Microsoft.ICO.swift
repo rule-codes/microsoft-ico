@@ -1,3 +1,3 @@
 extension Microsoft {
-    @frozen public enum ICO {}
+    public enum ICO {}
 }
